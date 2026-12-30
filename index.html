@@ -1,0 +1,144 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#171b2b"></head><body>
+<title>Pokédex competitivo</title>
+<meta name="claude:search" content="Cerca un Pokémon e consulta le statistiche competitive: utilizzo, mosse, strumenti, abilità, punti allenamento, compagni, counter e set consigliati per Pokémon Champions e Scarlatto/Violetto.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* una colonna: ricerca, poi scheda o classifica */
+:root{--bg:#f1f3f7;--card:#fff;--fg:#171b2b;--mut:#5d6479;--line:#dde1ea;--acc:#c8233c;--bar:#c8233c;--track:#e8eaf1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11131c;--card:#1a1d29;--fg:#eceef6;--mut:#9ca3ba;--line:#2c3041;--acc:#ff6b7d;--bar:#ff6b7d;--track:#282c3b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#11131c;--card:#1a1d29;--fg:#eceef6;--mut:#9ca3ba;--line:#2c3041;--acc:#ff6b7d;--bar:#ff6b7d;--track:#282c3b;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0;line-height:1.2}h1{font-size:24px;margin-bottom:12px}h2{font-size:26px}h3{font-size:15px;margin-bottom:10px}
+input,select,button{font:inherit;color:inherit}input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.ctl{display:grid;gap:8px}
+.note{color:var(--mut);font-size:13px;margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;min-width:0}
+button.row{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;cursor:pointer;text-align:left}
+button.row span:last-child{color:var(--mut);white-space:nowrap}
+button.link{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.type{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;color:#fff;margin:2px 4px 2px 0;text-shadow:0 1px 2px #0009}
+.b{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:2px 8px;margin-bottom:9px;font-variant-numeric:tabular-nums}
+.b>span:nth-child(2){text-align:right;color:var(--mut)}
+.tr{grid-column:1/-1;height:6px;background:var(--track);border-radius:4px;overflow:hidden}.tr i{display:block;height:100%;background:var(--bar)}
+.st{display:grid;grid-template-columns:44px 36px minmax(0,1fr);gap:8px;align-items:center;font-variant-numeric:tabular-nums;margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.set{border-top:1px solid var(--line);padding:10px 0}.set:first-of-type{border:0;padding-top:0}
+summary{cursor:pointer;font:600 15px "Space Grotesk",system-ui,sans-serif}
+.mut{color:var(--mut);font-size:13px}
+.go{width:100%;padding:12px;border:0;border-radius:10px;background:var(--fg);color:var(--bg);font-weight:600;cursor:pointer}
+[data-pick][aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.field,.mvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.mon{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:10px;padding:8px}
+.hp{height:8px;border-radius:5px;background:var(--track);overflow:hidden;margin:5px 0 2px}.hp i{display:block;height:100%}
+.mv{display:block;text-align:left;border:1px solid var(--line);border-left:6px solid;border-radius:9px;background:var(--card);padding:9px;cursor:pointer;min-width:0}.mv span{display:block}.mv:disabled{opacity:.4;cursor:default}
+.chk{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--fg)}.chk input{width:auto;margin:0 4px 0 0}
+.arena{border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:10px;background:linear-gradient(#8fd0f5 0,#d8f0fb 46%,#7fbf62 46%,#4f9a46 100%);color:#171b2b;cursor:pointer}
+.arena .row{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:128px}
+.huds{display:grid;gap:6px;width:46%;min-width:0}.hud{background:#fffffff0;border:2px solid #26304d;border-radius:4px 14px;padding:5px 8px;font-size:13px;line-height:1.3;overflow-wrap:anywhere}.hud em{font-style:normal;font-weight:600;color:#b02a8f;margin-left:6px;font-size:11px}.hud small{font-variant-numeric:tabular-nums}.arena .hp{background:#cfd4e2;margin:3px 0 1px}.arena .hp i{transition:width .45s ease}
+.stage{display:flex;justify-content:center;align-items:flex-end;gap:6px;width:52%;min-height:110px;background:radial-gradient(ellipse 50% 17% at 50% 84%,#c9e29a 0 96%,#0000 100%)}
+.pk{margin-bottom:12px;transition:opacity .4s,transform .4s;position:relative}.pk.gone{opacity:0;transform:translateY(34px) scale(.4)}
+.ball{display:flex;justify-content:center;align-items:center;width:82px;height:82px;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 10px #0004}.ball svg{width:52%;height:52%;filter:drop-shadow(0 1px 1px #0009)}.ball svg+svg{width:38%;height:38%}
+.me .ball{width:96px;height:96px}.doubles .ball{width:64px;height:64px}.doubles .me .ball{width:74px;height:74px}.pk.big .ball{transform:scale(1.25)}
+.say{margin:8px 0;min-height:64px;display:flex;align-items:center;background:var(--card);border:3px double var(--fg);border-radius:10px;padding:10px 14px;font-weight:600}
+@media(prefers-reduced-motion:no-preference){
+.pk.atk{animation:atk-p1 .4s}.foe .pk.atk{animation:atk-p2 .4s}.pk.hit{animation:hit .45s}.pk.enter{animation:enter .45s}.pk.heal .ball{animation:glow .6s}.pk.evo .ball{animation:evo .8s}
+.pk.burst::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,var(--fx) 40%,#0000 70%);animation:burst .5s forwards;pointer-events:none}}
+@keyframes atk-p1{50%{transform:translate(28px,-22px)}}@keyframes atk-p2{50%{transform:translate(-28px,22px)}}
+@keyframes hit{20%,60%{transform:translateX(-8px);opacity:.3}40%,80%{transform:translateX(8px)}}
+@keyframes enter{from{transform:scale(.1);opacity:0}}@keyframes glow{50%{box-shadow:0 0 22px 8px #fff}}@keyframes evo{50%{transform:scale(1.35) rotate(12deg);box-shadow:0 0 26px 12px #e0479a}}
+@keyframes burst{from{transform:scale(.3);opacity:1}to{transform:scale(1.35);opacity:0}}
+.set{cursor:pointer}details{padding:9px 0;border-bottom:1px solid var(--line)}details summary{font-size:14px}.pill{border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px}#imp button{margin:3px 4px 3px 0}
+label{position:relative}.info{position:absolute;top:-3px;right:0;width:20px;height:20px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);font:italic 600 12px/1 Georgia,serif;cursor:pointer}
+[data-info]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:help}
+dialog{width:min(340px,calc(100% - 32px));border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);padding:16px}dialog::backdrop{background:#0008}dialog p{margin:8px 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}dt{color:var(--mut)}dd{margin:0}
+.tabs,.slots{display:grid;gap:6px;margin-bottom:12px}.tabs{grid-template-columns:1fr 1.3fr 1fr}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tabs button,.slot{padding:9px 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;overflow-wrap:anywhere}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg)}.slot.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+label{display:block;font-size:13px;color:var(--mut);min-width:0}label input,label select{color:var(--fg);margin-top:3px}
+.dots{display:flex;justify-content:center;gap:4px;margin-bottom:4px}.dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center}.dot svg{width:21px;height:21px}.mega{display:inline-grid;place-items:center;width:15px;height:15px;margin-right:4px;border-radius:50%;background:linear-gradient(180deg,#e8434f,#f08a24,#e8c11c,#3caa4e,#19b5d9,#4a62d8,#9a4fd0,#e0479a);vertical-align:-2px}.mega svg{width:11px;height:11px;filter:drop-shadow(0 0 1px #000)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.grid{display:grid;gap:6px;align-items:center;font-variant-numeric:tabular-nums}.g4{grid-template-columns:36px 36px 1fr 1fr 44px}.g3{grid-template-columns:36px 36px 1fr 44px}
+.grid input{padding:7px 6px;min-width:0}.grid strong{text-align:right}
+textarea{width:100%;margin-top:8px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;font:13px/1.4 ui-monospace,monospace}
+</style>
+<main>
+<h1>Pokédex competitivo</h1>
+<div class="tabs"><button id="tab-s" aria-pressed="true">Statistiche</button><button id="tab-t" aria-pressed="false">Le mie squadre</button><button id="tab-b" aria-pressed="false">Lotta</button></div>
+<div id="v-search">
+<div class="ctl"><select id="fmt" aria-label="Formato"></select><input id="q" type="search" placeholder="Cerca un Pokémon, es. Garchomp" aria-label="Cerca un Pokémon" autocomplete="off"></div>
+<p class="note" id="note"></p>
+<div id="out">Caricamento…</div>
+</div>
+<div id="v-team" hidden><div class="ctl" style="margin-bottom:12px"><select id="tgen" aria-label="Generazione della squadra"></select><select id="tnum" aria-label="Numero della squadra"></select></div><div id="tout"></div></div>
+<div id="v-battle" hidden><div id="bout"></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const COL={Normal:'#8a8a6a',Fire:'#e2662c',Water:'#4a7fe0',Electric:'#c9a10f',Grass:'#4d9a3a',Ice:'#3f9f9f',Fighting:'#b5322b',Poison:'#8e3f93',Ground:'#a98a3f',Flying:'#7d6fd0',Psychic:'#e0477a',Bug:'#849418',Rock:'#94822f',Ghost:'#62508a',Dragon:'#5b32d6',Dark:'#5e4a3d',Steel:'#76768f',Fairy:'#d0678f'};
+const IT={Normal:'Normale',Fire:'Fuoco',Water:'Acqua',Electric:'Elettro',Grass:'Erba',Ice:'Ghiaccio',Fighting:'Lotta',Poison:'Veleno',Ground:'Terra',Flying:'Volante',Psychic:'Psico',Bug:'Coleottero',Rock:'Roccia',Ghost:'Spettro',Dragon:'Drago',Dark:'Buio',Steel:'Acciaio',Fairy:'Folletto',Stellar:'Astrale'};
+const NAT={Adamant:'Decisa',Jolly:'Allegra',Modest:'Modesta',Timid:'Timida',Bold:'Sicura',Impish:'Scaltra',Calm:'Calma',Careful:'Cauta',Brave:'Audace',Quiet:'Quieta',Relaxed:'Placida',Sassy:'Vivace',Naive:'Ingenua',Hasty:'Lesta',Naughty:'Birbona',Lonely:'Schiva',Mild:'Mite',Rash:'Ardente',Lax:'Fiacca',Gentle:'Gentile',Serious:'Seria',Hardy:'Ardita',Docile:'Docile',Bashful:'Ritrosa',Quirky:'Furba'};
+const SL=['PS','Att','Dif','AtS','DiS','Vel'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct=v=>(v*100).toFixed(1).replace('.',',')+'%';
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const ty=(t,x='')=>`<span class="type" style="background:${COL[t]||'#666'}">${IT[t]||t}${x}</span>`;
+window.pkTY=ty;window.pkCOL=COL;window.pkIT=IT;window.pkNAT=NAT;
+let meta,list=[],cur=null;const cache={};
+const load=f=>fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});
+const save=()=>{try{localStorage.setItem('pk',JSON.stringify([$('fmt').value,cur]))}catch(e){}};
+const bars=(t,a,f=esc,k)=>a.length?`<section class="card"><h3>${t}</h3>${a.map(([n,v])=>`<div class="b"${k?` data-info="${k}" data-name="${esc(n)}"`:''}><span>${f(n)}</span><span>${pct(v)}</span><div class="tr"><i style="width:${Math.min(100,v*100)}%"></i></div></div>`).join('')}</section>`:'';
+const spread=s=>{const[n,e]=s.split(':');return `${NAT[n]||n} · ${e.split('/').map((v,i)=>+v?v+' '+SL[i]:'').filter(Boolean).join(' / ')}`};
+const alt=v=>Array.isArray(v)?v.join(' / '):v;
+const evs=e=>[].concat(e||[]).map(o=>Object.entries(o).map(([k,v])=>v+' '+SL[['hp','atk','def','spa','spd','spe'].indexOf(k)]).join(' / ')).join(' oppure ');
+function sets(s,mon){if(!s)return'';return `<section class="card"><h3>Set consigliati da Smogon</h3>${Object.entries(s).map(([n,x])=>`<div class="set" data-set="${esc(n)}" data-mon="${esc(mon)}" data-json="${esc(JSON.stringify(x))}"><b>${esc(n)}</b><div>${x.moves.map(m=>esc(alt(m))).join('<br>')}</div><div class="mut">${[x.item&&'Strumento: '+esc(alt(x.item)),x.ability&&'Abilità: '+esc(alt(x.ability)),x.nature&&'Natura: '+[].concat(x.nature).map(n=>NAT[n]||n).join(' / '),x.evs&&'Punti: '+evs(x.evs),x.teratypes&&!$('fmt').value.startsWith('champ')&&meta.find(f=>f.id===$('fmt').value).gen===9&&'Teratipo: '+[].concat(x.teratypes).map(t=>IT[t]||t).join(' / ')].filter(Boolean).join('<br>')}</div><button class="link" style="margin-top:6px">Aggiungi a un team</button></div>`).join('')}</section>`}
+function show(name){
+ const i=list.findIndex(p=>p.n===name);if(i<0)return ranking();
+ const p=list[i],d=p,G=meta.find(x=>x.id===$('fmt').value).gen,L=G===1?['PS','Att','Dif','Spe','Vel']:SL,champ=$('fmt').value.startsWith('champ');cur=p.n;save();
+ const eff=(f,x)=>Object.entries(d.w).filter(e=>f(e[1])).sort((a,b)=>b[1]-a[1]).map(([t,m])=>ty(t,' ×'+String(m).replace('.',','))).join('')||'<span class="mut">Nessuna</span>';
+ const mates=(t,a,sub)=>a.length?`<section class="card"><h3>${t}</h3><div class="chips">${a.map(x=>`<button class="link" data-p="${esc(x[0])}">${esc(x[0])} <span class="mut">${sub(x)}</span></button>`).join('')}</div></section>`:'';
+ $('out').innerHTML=`<button class="link" data-back>← Classifica</button>
+ <section class="card" style="margin-top:10px"><div style="display:flex;gap:10px;align-items:center;justify-content:space-between"><div style="min-width:0"><h2 style="overflow-wrap:anywhere">${esc(p.n)}</h2><div>${d.t.map(t=>ty(t)).join('')}</div></div><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${d.num}.png" alt="${esc(p.n)}" width="130" height="130" style="flex:none;object-fit:contain" onerror="this.remove()"></div><p class="mut">N. ${d.num} · ${i+1}º su ${list.length} per utilizzo · presente nel ${pct(p.u)} delle squadre</p>
+ ${d.b.map((v,k)=>`<div class="st"><span>${L[k]}</span><b>${v}</b><div class="tr" style="grid-column:auto"><i style="width:${Math.min(100,v/2)}%"></i></div></div>`).join('')}<div class="mut">Statistiche base, totale ${d.b.reduce((a,b)=>a+b)}</div></section>
+ <section class="card"><h3>Debolezze</h3>${eff(m=>m>1)}<h3 style="margin-top:12px">Resistenze e immunità</h3>${eff(m=>m<1)}<p class="mut">Calcolate sui soli tipi${G>2?', senza abilità':''}.</p></section>
+ ${(a=>a.length?`<section class="card"><label>Varianti<select data-variant><option value="">Scegli una forma</option>${a.map(x=>`<option value="${esc(x.n)}">${esc(x.n)} · ${pct(x.u)}</option>`).join('')}</select></label></section>`:'')(list.filter(x=>x.num===p.num&&x.n!==p.n))}
+ <p class="mut">Tieni premuto su una mossa, uno strumento o un'abilità per sapere cosa fa.</p>
+ ${bars('Mosse',p.m,esc,'m')}${bars('Strumenti',p.i,esc,'i')}${bars('Abilità',p.a,esc,'a')}${champ?'':bars('Teratipi',p.r,t=>IT[t]||esc(t))}
+ ${bars(champ?'Natura e punti statistica':'Natura ed EV',p.s,spread)}
+ ${mates('Compagni frequenti',p.x,x=>pct(x[1]))}
+ ${mates('Lo mettono in difficoltà',p.c,x=>'KO '+Math.round(x[1]*100)+'% · cambio '+Math.round(x[2]*100)+'%')}
+ ${sets(p.sets,p.n)}`;
+ scrollTo(0,0);
+}
+function ranking(){
+ const q=norm($('q').value);const f=list.map((p,i)=>[p,i]).filter(([p])=>norm(p.n).includes(q));
+ const rows=a=>a.map(([p,i])=>`<button class="row" data-p="${esc(p.n)}"><span>${i+1}. ${esc(p.n)}</span><span>${pct(p.u)}</span></button>`).join('');
+ const card=(t,h)=>`<section class="card"><h3>${t}</h3>${h}</section>`;
+ const none='<p class="mut">Nessun Pokémon trovato in questo formato. Usa il nome inglese o cambia formato.</p>';
+ if(!q){$('out').innerHTML=card('I più usati',rows(f.slice(0,30)));return}
+ const nums=new Set(f.map(([p])=>p.num)),all=list.map((p,i)=>[p,i]).filter(([p])=>nums.has(p.num));
+ const has=new Set(all.filter(([p])=>p.n===p.bs).map(([p])=>p.num));
+ const res=all.filter(([p])=>p.n===p.bs||!has.has(p.num));
+ $('out').innerHTML=card('Risultati',rows(res.slice(0,40))||none);
+}
+async function setFmt(){
+ const id=$('fmt').value,m=meta.find(x=>x.id===id);$('out').textContent='Caricamento…';
+ try{const l=cache[id]||(cache[id]=await load(id));if($('fmt').value!==id)return;list=l}catch(e){$('out').textContent='Dati non caricati. Ricarica la pagina.';return}
+ const[y,mo]=(m.month||'').split('-');$('note').textContent=`Ladder di Pokémon Showdown, ${mo?new Date(y,mo-1).toLocaleDateString('it-IT',{month:'long',year:'numeric'}):'data non indicata'} · ${m.battles.toLocaleString('it-IT')} lotte`+(id.startsWith('champ')?' · Dati precedenti al Regolamento M-D (dal 2 dicembre)':'');
+ cur&&list.some(p=>p.n===cur)?show(cur):ranking();save();
+}
+$('q').oninput=()=>{cur=null;ranking()};
+$('q').onkeydown=e=>{if(e.key==='Enter'){const b=document.querySelector('[data-p]');if(b){show(b.dataset.p);$('q').blur()}}};
+$('fmt').onchange=setFmt;
+$('out').onchange=e=>{if('variant' in e.target.dataset&&e.target.value)show(e.target.value)};
+$('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('back' in b.dataset){cur=null;$('q').value='';ranking();save()}else if(b.dataset.p)show(b.dataset.p)};
+load('meta').then(m=>{meta=m;$('fmt').innerHTML=[...new Set(m.map(x=>x.group))].map(g=>`<optgroup label="${g}">${m.filter(x=>x.group===g).map(x=>`<option value="${x.id}">${x.label}</option>`).join('')}</optgroup>`).join('');try{const[f,c]=JSON.parse(localStorage.getItem('pk'));if(m.some(x=>x.id===f)){$('fmt').value=f;cur=c}}catch(e){}setFmt()}).catch(()=>$('out').textContent='Dati non caricati. Ricarica la pagina.');
+</script>
+<script src="team.js"></script>
+<script src="info.js"></script>
+<script src="battle.js"></script>
+
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body></html>
